@@ -41,7 +41,7 @@ fn main() {
 				abbrev:        'm'
 				description:   'Language model to use'
 				flag:          .string
-				default_value: ['llama-3.1-8b-instant']
+				default_value: ['openai/gpt-oss-20b']
 			},
 		]
 	}
@@ -107,7 +107,6 @@ fn send_chatgpt_message(request ChatRequest, api_key string) !ChatResponse {
 		method: .post
 		url:    'https://api.groq.com/openai/v1/chat/completions'
 		header: headers
-		// data: '{"model": "gpt-3.5-turbo", "messages": [{"role": "user", "content": "${prompt}"}]}'
 		data: json.encode(request)
 	})!
 
